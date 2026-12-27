@@ -117,12 +117,12 @@ npm test
 
 ## 14. Live Application Link
 
-- **Frontend (Vercel):** `<pending-vercel-deployment-url>`
-- **Backend API (Render):** `<pending-render-deployment-url>`
+- **Frontend (Vercel):** https://sprintflow-navy.vercel.app
+- **Backend API (Render):** https://sprintflow-pqfv.onrender.com (Health check: https://sprintflow-pqfv.onrender.com/api/v1/health)
 
 ## 15. GitHub Repository Link
 
-- **Repository:** `<pending-github-repo-url>`
+- **Repository:** https://github.com/adityakumarsingh2/Sprintflow
 
 ## 16. Code0 AI Development Experience
 
