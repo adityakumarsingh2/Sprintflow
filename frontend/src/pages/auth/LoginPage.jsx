@@ -33,7 +33,7 @@ export function LoginPage() {
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(loginSchema),
-    defaultValues: { email: 'alex@sprintflow.io', password: 'password123' },
+    defaultValues: { email: '', password: '' },
   });
 
   const onSubmit = async (values) => {
