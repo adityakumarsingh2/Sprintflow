@@ -112,8 +112,12 @@ npm test
 ```
 
 ## 13. Screenshots
+<img width="1863" height="872" alt="image" src="https://github.com/user-attachments/assets/56fca784-751c-4bfb-bd0b-d9bb1ee969cc" />
 
-*(Add screenshots of Dashboard, Projects, Tasks, Kanban Board, and Task Comments after running/deploying.)*
+<img width="1871" height="888" alt="image" src="https://github.com/user-attachments/assets/4e62b816-d31e-4165-97c6-1d513502ecf3" />
+<img width="1906" height="853" alt="image" src="https://github.com/user-attachments/assets/08961a91-3d2f-4a53-82b4-ca8727f55a31" />
+<img width="1880" height="866" alt="image" src="https://github.com/user-attachments/assets/ae2d4491-b8de-471b-a531-8d58ef91af52" />
+
 
 ## 14. Live Application Link
 
@@ -123,56 +127,43 @@ npm test
 ## 15. GitHub Repository Link
 
 - **Repository:** https://github.com/adityakumarsingh2/Sprintflow
-
 ## 16. AI-Assisted Development Experience
-
 During SprintFlow development, AI-assisted development workflows were used to improve development efficiency, explore implementation approaches, identify potential edge cases, and maintain code quality.
-
 AI assistance was used as a supporting engineering resource, while all architectural decisions, implementation reviews, debugging, and final verification were independently reviewed and tested.
-
 The development process emphasized:
 - Breaking requirements into three structured phases (Planning → Frontend → Backend & Integration).
 - Reviewing proposed schemas, API contracts, and components before accepting them.
 - Understanding every layer of the generated codebase rather than copying blindly.
 - Verifying API behavior, authorization rules, and database operations with automated tests.
 - Prioritizing maintainability, security, and production readiness.
-
 **Code0 Extension:** The recommended Code0 VS Code extension could not be successfully incorporated into the development workflow. Consequently, no specific Code0 interactions or outcomes are claimed in this submission.
-
 ## 17. AI-Assisted Development Activities
-
 The following activities describe the AI-assisted engineering workflow followed during SprintFlow development (not presented as Code0 interactions):
-
 ### Activity 1: Application Architecture and Project Structure
 - **Problem:** Establishing a maintainable architecture for a full-stack MERN application within a 72-hour timeline.
 - **Approach:** Evaluated modular frontend and backend structures with clear separation between React UI components/services and Express routes, middleware, controllers, services, and Mongoose models.
 - **Independent Review:** Reviewed folder responsibilities, dependency boundaries, and the Phase 1 architecture docs before writing any application code.
 - **Outcome:** Established a clean, modular monorepo structure (`docs/`, `frontend/`, `backend/`).
-
 ### Activity 2: Backend API Design and Implementation
 - **Problem:** Implementing consistent REST APIs for authentication, projects, tasks, comments, and activities.
 - **Approach:** Used AI-assisted guidance to structure `/api/v1` endpoints, Zod request validation, Bearer JWT authentication, and centralized error handling.
 - **Independent Review:** Reviewed HTTP status codes, project owner vs. member authorization rules, and cascade deletion behavior.
 - **Outcome:** Implemented a layered Express.js API with uniform `{ success, message, data }` responses and proper `400`/`401`/`403`/`404`/`409` handling.
-
 ### Activity 3: MongoDB Schema Design
 - **Problem:** Designing normalized database relationships between users, projects, tasks, comments, and activities.
 - **Approach:** Evaluated Mongoose schema structures, `ObjectId` references, field validation rules, timestamps, and compound indexing strategies.
 - **Independent Review:** Verified resource ownership checks, task assignee validation against project membership, and cascade cleanup on deletion.
 - **Outcome:** Established five Mongoose collections (`User`, `Project`, `Task`, `Comment`, `Activity`) with appropriate references and indexes.
-
 ### Activity 4: Debugging and Deployment Readiness
 - **Problem:** Ensuring smooth production deployment across Vercel (frontend), Render (backend), and MongoDB Atlas.
 - **Approach:** Investigated reverse-proxy rate limiting (`express-rate-limit` behind Render's proxy), cross-origin CORS configuration, and MongoDB Atlas connection handling.
 - **Independent Review:** Added `app.set('trust proxy', 1)` in `backend/src/app.js`, configured `frontend/vercel.json` for SPA routing, and verified live health and API endpoints.
 - **Outcome:** Successfully deployed the frontend to Vercel and the backend API to Render connected to MongoDB Atlas.
-
 ### Activity 5: Automated API Testing and Validation
 - **Problem:** Verifying that backend APIs behave reliably under both valid and unauthorized/invalid conditions.
 - **Approach:** Built automated Jest and Supertest suites backed by `mongodb-memory-server` for isolated, repeatable test runs.
 - **Independent Review:** Executed `npm test` after changes and verified all assertions across auth, project CRUD/ownership, task filtering/status updates, and end-to-end integration.
 - **Outcome:** All 4 test suites (7 tests) pass cleanly (`auth.test.js`, `project.test.js`, `task.test.js`, `integration.test.js`).
-
 ## 18. Known Limitations
 
 - **Stateless JWT Logout:** JWTs are stored in `localStorage` and discarded client-side on logout; server-side token blacklisting is not implemented in v1.0.
